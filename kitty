@@ -1,0 +1,72 @@
+Python
+
+import tkinter as tk
+from tkinter import Canvas, PhotoImage
+
+ventana = tk.Tk()
+ventana.title("💕 Me gustan tus ojos 💕")
+ventana.geometry("900x700")
+ventana.resizable(False, False)
+ventana.configure(bg="#ff99cc")
+
+canvas = Canvas(ventana, width=900, height=700, bg="#ff99cc", highlightthickness=0)
+canvas.pack()
+
+# Carga de imágenes (deben estar en la misma carpeta con estos nombres exactos)
+kitty = None
+moño = None
+corazon = None
+
+try:
+    kitty = PhotoImage(file="kitty.png")
+    moño = PhotoImage(file="moño.png")
+    corazon = PhotoImage(file="corazon.png")
+except Exception as e:
+    print("Faltan imágenes:", e)
+
+# Moños en las esquinas superiores
+if moño:
+    canvas.create_image(120, 100, image=moño)
+    canvas.create_image(780, 100, image=moño)
+
+# Corazones decorativos
+if corazon:
+    canvas.create_image(180, 580, image=corazon)
+    canvas.create_image(720, 580, image=corazon)
+    canvas.create_image(450, 60, image=corazon)
+
+# Hello Kitty principal (centro)
+if kitty:
+    canvas.create_image(450, 240, image=kitty)
+
+# Frase principal
+canvas.create_text(
+    450, 460,
+    text="Me gustan tus ojos",
+    font=("Comic Sans MS", 60, "bold"),
+    fill="#ffffff",
+    anchor="center"
+)
+
+canvas.create_text(
+    450, 560,
+    text="♡ eres mi kawaii favorito ♡",
+    font=("Arial", 32, "italic"),
+    fill="#ffe6f2",
+    anchor="center"
+)
+
+# Corazoncitos y estrellitas de texto por todos lados
+textitos = ["💗", "💖", "♡", "🩷", "✨", "💕", "🌸"]
+pos_text = [
+    (80, 80), (820, 120), (100, 620), (800, 580),
+    (280, 80), (620, 80), (450, 640), (450, 30)
+]
+
+for i, (x, y) in enumerate(pos_text):
+    canvas.create_text(x, y, text=textitos[i % len(textitos)], font=("Arial", 48), fill="#ffffff")
+
+# Mantener las imágenes en memoria
+ventana.images = [kitty, moño, corazon]
+
+ventana.mainloop()
